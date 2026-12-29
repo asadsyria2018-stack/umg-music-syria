@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#304f9d">
+<title>AL-KING | المتجر الرقمي</title>
+<style>
+:root{--blue:#304f9d;--blue2:#203b80;--ink:#17213a;--muted:#697386;--line:#e7eaf0;--bg:#f7f8fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}
+.top{background:var(--blue);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #152b5a24}.topin{max-width:1120px;margin:auto;min-height:82px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:9px;color:#fff}.logo{width:44px;height:44px;border:2px solid #ffffff75;border-radius:12px;display:grid;place-items:center;font-size:23px;font-weight:bold;font-style:italic}.brand b{font-size:23px;letter-spacing:1px}.brand small{display:block;color:#dce5ff;font-size:9px;letter-spacing:2px}.head-actions{display:flex;align-items:center;gap:18px}.head-actions button{border:0;background:none;color:white;font-size:27px;padding:4px}.menu{display:none}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 36px}.welcome{background:#fff;border:1px solid #edf0f5;border-radius:13px;padding:20px 18px;text-align:center;box-shadow:0 5px 20px #192c5010;margin:0 0 25px}.welcome h1{font-size:clamp(20px,3vw,27px);margin:0 0 8px}.welcome p{color:var(--muted);margin:0;font-size:14px}.search{display:flex;align-items:center;gap:12px;background:#e9eeee;border-radius:40px;padding:0 23px;height:62px;margin:0 0 30px}.search span{font-size:25px;color:#64707a}.search input{width:100%;border:0;outline:0;background:transparent;font-size:18px;color:var(--ink)}
+.section-title{font-size:21px;margin:0 0 17px;font-weight:800}.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}.cat{border:0;background:transparent;padding:0;text-align:center;color:var(--ink);min-width:0}.art{height:clamp(125px,20vw,190px);border-radius:13px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;color:white;border:1px solid #16295b;box-shadow:0 5px 12px #172b501c;background:radial-gradient(circle at 75% 20%,#415caa,#101b45 65%,#0b1431)}.art:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff13 1px,transparent 1px),linear-gradient(45deg,transparent 48%,#ffffff0d 49%,transparent 51%);background-size:22px 22px,100% 100%}.art:after{content:"AL-KING";position:absolute;top:10px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:2px;color:#c7d7ff;font-weight:bold}.art .symbol{font-size:clamp(44px,7vw,72px);line-height:1.15;z-index:1;filter:drop-shadow(0 5px 6px #0008)}.art strong{z-index:1;font-size:clamp(12px,2vw,17px);text-shadow:0 2px 4px #000}.cat-name{display:block;margin-top:11px;font-size:clamp(14px,2vw,18px);font-weight:bold}.cat:active .art{transform:scale(.98)}
+.art.games{background:radial-gradient(circle at 70% 20%,#5268b6,#121d49 65%,#0b1431)}.art.chat{background:radial-gradient(circle at 70% 20%,#397b9a,#102a49 65%,#0b1431)}.art.cards{background:radial-gradient(circle at 70% 20%,#8d7447,#332849 65%,#11162f)}.art.social{background:radial-gradient(circle at 70% 20%,#874eaa,#291d50 65%,#0b1431)}.art.accounts{background:radial-gradient(circle at 70% 20%,#4a7c91,#142a4a 65%,#0b1431)}.art.balance{background:radial-gradient(circle at 70% 20%,#3b8c81,#153b4a 65%,#0b1431)}.art.streaming{background:radial-gradient(circle at 70% 20%,#8c4a70,#351b4a 65%,#0b1431)}.art.subs{background:radial-gradient(circle at 70% 20%,#9a7744,#382b42 65%,#0b1431)}.art.software{background:radial-gradient(circle at 70% 20%,#4678b0,#152b55 65%,#0b1431)}
+.products-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:38px 0 16px}.products-head h2{margin:0;font-size:21px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{border:1px solid var(--line);border-radius:22px;background:#fff;padding:8px 13px;color:#35415b;font-size:12px}.filters button.active{background:var(--blue);color:#fff;border-color:var(--blue)}.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.product{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}.thumb{height:115px;display:grid;place-items:center;font-size:48px;color:white;background:linear-gradient(135deg,#263f85,#111b3d)}.pbody{padding:13px}.pbody h3{margin:0 0 7px;font-size:15px}.pbody p{margin:0 0 12px;color:var(--muted);font-size:12px}.pfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-size:12px;color:#667085}.add,.primary{border:0;border-radius:20px;background:var(--blue);color:#fff;padding:9px 13px;font-size:12px}.features{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:30px 0}.feature{background:white;border:1px solid var(--line);border-radius:12px;padding:15px;text-align:center;font-size:13px;font-weight:bold}.feature span{font-size:22px;margin-left:6px}
+footer{background:#1b2540;color:#fff;padding:25px 20px;text-align:center}footer small{color:#cbd4e8}.modalback{position:fixed;inset:0;background:#0008;z-index:10;display:none;align-items:center;justify-content:center;padding:18px}.modal{background:#fff;border-radius:18px;padding:22px;width:min(480px,100%);max-height:90vh;overflow:auto}.modal h2{margin-top:0}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px}.cartrow{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}.notice{font-size:12px;color:#687080;background:#f4f5f7;padding:12px;border-radius:10px;line-height:1.7}
+@media(min-width:900px){.categories{gap:26px}.cat-name{font-size:18px}}@media(max-width:600px){.topin{min-height:72px;padding:10px 14px}.brand b{font-size:20px}.logo{width:39px;height:39px}.head-actions{gap:12px}.menu{display:block!important}.account{display:none}main{padding:20px 14px 30px}.categories{gap:18px 10px}.art{height:clamp(105px,27vw,150px);border-radius:10px}.art:after{font-size:8px;top:7px}.cat-name{margin-top:8px;font-size:14px}.welcome{padding:17px 10px}.search{height:58px;margin-bottom:25px;padding:0 18px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.products-head{align-items:flex-start;flex-direction:column}.features{grid-template-columns:1fr 1fr}.feature{font-size:11px;padding:12px 5px}}
+
+.pageview{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0 28px;box-shadow:0 5px 18px #172b500d}.pageview.show{display:block}.backbtn{border:1px solid var(--line);background:#f7f8fb;border-radius:20px;padding:9px 15px;margin-bottom:16px;color:var(--ink)}.detailtop{display:flex;align-items:center;gap:14px;margin-bottom:16px}.detailicon{width:76px;height:76px;display:grid;place-items:center;border-radius:14px;background:#edf1fb;font-size:42px}.detailtop h2{margin:0 0 6px}.detailtop p{margin:0;color:var(--muted);font-size:13px}.detailnote{background:#f4f6fa;border-radius:12px;padding:14px;color:#596579;font-size:13px;line-height:1.8;margin:14px 0}.product{cursor:pointer}.product:hover{border-color:#9aaad7}.detailsbtn{border:1px solid #dce2f1;background:#f5f7fc;color:var(--blue);border-radius:18px;padding:8px 10px;font-size:11px}
+</style></head>
+<body>
+<header class="top"><div class="topin"><div class="brand"><div class="logo">♛</div><div><b>AL-KING</b><small>DIGITAL STORE</small></div></div><div class="head-actions"><button class="account" aria-label="حسابي" onclick="openOrder()">♙</button><button class="menu" aria-label="القائمة" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">☰</button><button aria-label="السلة" onclick="openCart()">🛒<sup id="count" style="font-size:11px">0</sup></button></div></div></header>
+<main><section class="welcome"><h1>أهلاً وسهلاً بكم في متجر AL-KING ✨</h1><p>ألعاب وتطبيقات وبطاقات واشتراكات وخدمات رقمية في مكان واحد</p></section><label class="search"><span>⌕</span><input id="search" placeholder="بحث عن لعبة أو تطبيق أو بطاقة..."></label>
+<h2 class="section-title" id="categories">تسوق حسب القسم</h2>
+<section class="categories">
+<button class="cat" data-cat="games"><span class="art games"><span class="symbol">🎮</span><strong>GAMES</strong></span><span class="cat-name">الألعاب وشحنها</span></button>
+<button class="cat" data-cat="chat"><span class="art chat"><span class="symbol">💬</span><strong>APPS & CHAT</strong></span><span class="cat-name">التطبيقات والدردشة</span></button>
+<button class="cat" data-cat="cards"><span class="art cards"><span class="symbol">🎁</span><strong>GIFT CARDS</strong></span><span class="cat-name">البطاقات الرقمية</span></button>
+<button class="cat" data-cat="social"><span class="art social"><span class="symbol">📱</span><strong>SOCIAL</strong></span><span class="cat-name">خدمات السوشيال ميديا</span></button>
+<button class="cat" data-cat="accounts"><span class="art accounts"><span class="symbol">👤</span><strong>ACCOUNTS</strong></span><span class="cat-name">الحسابات والخدمات</span></button>
+<button class="cat" data-cat="balance"><span class="art balance"><span class="symbol">💳</span><strong>BALANCE</strong></span><span class="cat-name">الأرصدة والعملات</span></button>
+<button class="cat" data-cat="streaming"><span class="art streaming"><span class="symbol">📺</span><strong>STREAMING</strong></span><span class="cat-name">البث والترفيه</span></button>
+<button class="cat" data-cat="subs"><span class="art subs"><span class="symbol">⭐</span><strong>SUBSCRIPTIONS</strong></span><span class="cat-name">الاشتراكات</span></button>
+<button class="cat" data-cat="software"><span class="art software"><span class="symbol">🧩</span><strong>SOFTWARE</strong></span><span class="cat-name">البرامج والأدوات</span></button>
+<button class="cat" data-cat="creative"><span class="art social"><span class="symbol">🎨</span><strong>CREATIVE</strong></span><span class="cat-name">التصميم والمونتاج</span></button>
+<button class="cat" data-cat="ai"><span class="art accounts"><span class="symbol">🤖</span><strong>AI TOOLS</strong></span><span class="cat-name">الذكاء الاصطناعي</span></button>
+<button class="cat" data-cat="education"><span class="art cards"><span class="symbol">📚</span><strong>EDUCATION</strong></span><span class="cat-name">التعليم والتعلّم</span></button>
+</section>
+<div class="products-head" id="products"><h2>المنتجات والخدمات</h2><div class="filters"><button class="active" data-filter="all">الكل</button><button data-filter="games">الألعاب</button><button data-filter="chat">التطبيقات</button><button data-filter="cards">البطاقات</button><button data-filter="social">السوشيال</button><button data-filter="accounts">الحسابات</button><button data-filter="balance">الأرصدة</button><button data-filter="streaming">البث</button><button data-filter="subs">الاشتراكات</button><button data-filter="software">البرامج</button><button data-filter="creative">التصميم</button><button data-filter="ai">الذكاء الاصطناعي</button><button data-filter="education">التعليم</button></div></div>
+<section class="pageview" id="pageview"></section><section class="products" id="productGrid"></section><section class="features"><div class="feature"><span>🛡️</span>طلب آمن وواضح</div><div class="feature"><span>⚡</span>متابعة حالة الطلب</div><div class="feature"><span>💬</span>دعم العملاء</div><div class="feature"><span>🌍</span>خدمات لعدة دول</div></section></main>
+<footer><div class="brand" style="justify-content:center"><div class="logo">♛</div><div><b>AL-KING</b><small>DIGITAL STORE</small></div></div><p>متجر الخدمات الرقمية والألعاب</p><small>© 2026 AL-KING. جميع الحقوق محفوظة.</small></footer>
+<div class="modalback" id="modal"><div class="modal"><div id="modalContent"></div></div></div>
+<script>
+const products=[
+['PUBG Mobile','games','games','🎮'],
+['PUBG Mobile UC','games','games','🎮'],
+['Free Fire','games','games','🎮'],
+['Free Fire Diamonds','games','games','🎮'],
+['Mobile Legends','games','games','🎮'],
+['Mobile Legends Diamonds','games','games','🎮'],
+['Blood Strike','games','games','🎮'],
+['Roblox','games','games','🎮'],
+['Brawl Stars','games','games','🎮'],
+['Clash of Clans','games','games','🎮'],
+['Clash Royale','games','games','🎮'],
+['Call of Duty Mobile','games','games','🎮'],
+['eFootball','games','games','🎮'],
+['FC Mobile','games','games','🎮'],
+['Genshin Impact','games','games','🎮'],
+['Honkai: Star Rail','games','games','🎮'],
+['Minecraft','games','games','🎮'],
+['Fortnite','games','games','🎮'],
+['Valorant','games','games','🎮'],
+['League of Legends','games','games','🎮'],
+['Riot Points','games','games','🎮'],
+['Steam Games','games','games','🎮'],
+['Nintendo eShop','games','games','🎮'],
+['Telegram','chat','chat','💬'],
+['Telegram Premium','chat','chat','💬'],
+['WhatsApp','chat','chat','💬'],
+['WhatsApp Business','chat','chat','💬'],
+['Discord','chat','chat','💬'],
+['Discord Nitro','chat','chat','💬'],
+['Viber','chat','chat','💬'],
+['Signal','chat','chat','💬'],
+['imo','chat','chat','💬'],
+['BOTIM','chat','chat','💬'],
+['LINE','chat','chat','💬'],
+['WeChat','chat','chat','💬'],
+['Snapchat','chat','chat','💬'],
+['TikTok','chat','chat','💬'],
+['Tango','chat','chat','💬'],
+['Yalla','chat','chat','💬'],
+['Yalla Ludo','chat','chat','💬'],
+['Jawaker','chat','chat','💬'],
+['MICO','chat','chat','💬'],
+['TI LIVE','chat','chat','💬'],
+['VEGA','chat','chat','💬'],
+['ELIVE','chat','chat','💬'],
+['YAAH','chat','chat','💬'],
+['BIGO LIVE','chat','chat','💬'],
+['Likee','chat','chat','💬'],
+['SUGO','chat','chat','💬'],
+['Litmatch','chat','chat','💬'],
+['Azar','chat','chat','💬'],
+['Hello Yo','chat','chat','💬'],
+['Chamet','chat','chat','💬'],
+['Gomeet Today','chat','chat','💬'],
+['LIV CAM','chat','chat','💬'],
+['Star Lite','chat','chat','💬'],
+['Taj-Star','chat','chat','💬'],
+['Hilla Chat','chat','chat','💬'],
+['Wahda','chat','chat','💬'],
+['Carni Live','chat','chat','💬'],
+['Hamster Live','chat','chat','💬'],
+['Pep Live','chat','chat','💬'],
+['Pawa Live','chat','chat','💬'],
+['XENA LIVE','chat','chat','💬'],
+['POTA LIVE','chat','chat','💬'],
+['AHLAN CHAT','chat','chat','💬'],
+['Falla Chat','chat','chat','💬'],
+['TAKA LIVE','chat','chat','💬'],
+['SOUL CHILL','chat','chat','💬'],
+['SOUL STAR','chat','chat','💬'],
+['YOHO WAKA','chat','chat','💬'],
+['YOYO CHAT','chat','chat','💬'],
+['YOOY CHAT','chat','chat','💬'],
+['HONEY JAR','chat','chat','💬'],
+['TADA CHAT','chat','chat','💬'],
+['4FUN CHAT','chat','chat','💬'],
+['SOMATCH','chat','chat','💬'],
+['PARTY STAR','chat','chat','💬'],
+['TAMI CHAT','chat','chat','💬'],
+['OHLA','chat','chat','💬'],
+['SUPER LIVE','chat','chat','💬'],
+['LAYLA','chat','chat','💬'],
+['UP LIVE','chat','chat','💬'],
+['DITTO LIVE','chat','chat','💬'],
+['TALK TALK','chat','chat','💬'],
+['YAAHLAN CHAT','chat','chat','💬'],
+['POPPO LIVE','chat','chat','💬'],
+['TANGO LIVE','chat','chat','💬'],
+['LAMA CHAT','chat','chat','💬'],
+['OLAMET','chat','chat','💬'],
+['WAHO CHAT','chat','chat','💬'],
+['HAPI عربي','chat','chat','💬'],
+['Google Play','cards','cards','🎁'],
+['Apple Gift Card','cards','cards','🎁'],
+['iTunes Gift Card','cards','cards','🎁'],
+['PlayStation Store','cards','cards','🎁'],
+['Xbox Gift Card','cards','cards','🎁'],
+['Steam Wallet','cards','cards','🎁'],
+['Nintendo eShop Card','cards','cards','🎁'],
+['Razer Gold','cards','cards','🎁'],
+['PUBG Gift Card','cards','cards','🎁'],
+['Roblox Gift Card','cards','cards','🎁'],
+['Netflix Gift Card','cards','cards','🎁'],
+['Spotify Gift Card','cards','cards','🎁'],
+['Amazon Gift Card','cards','cards','🎁'],
+['Microsoft Gift Card','cards','cards','🎁'],
+['EA Play Card','cards','cards','🎁'],
+['Nintendo Online','cards','cards','🎁'],
+['Facebook Services','social','social','📱'],
+['Instagram Services','social','social','📱'],
+['TikTok Services','social','social','📱'],
+['YouTube Services','social','social','📱'],
+['Telegram Services','social','social','📱'],
+['X Services','social','social','📱'],
+['Snapchat Services','social','social','📱'],
+['Discord Community Services','social','social','📱'],
+['LinkedIn Services','social','social','📱'],
+['Pinterest Services','social','social','📱'],
+['Twitch Services','social','social','📱'],
+['Gaming Account Services','accounts','accounts','👤'],
+['Streaming Account Plans','accounts','accounts','👤'],
+['Email Account Setup','accounts','accounts','👤'],
+['Cloud Account Setup','accounts','accounts','👤'],
+['Developer Account Guidance','accounts','accounts','👤'],
+['Social Account Support','accounts','accounts','👤'],
+['Game Account Support','accounts','accounts','👤'],
+['Google Play Balance','balance','balance','💳'],
+['Apple Balance','balance','balance','💳'],
+['Steam Wallet Balance','balance','balance','💳'],
+['PlayStation Wallet','balance','balance','💳'],
+['Xbox Balance','balance','balance','💳'],
+['Razer Gold Balance','balance','balance','💳'],
+['PayPal Top-up Request','balance','balance','💳'],
+['Mobile Balance Top-up','balance','balance','💳'],
+['Digital Wallet Top-up','balance','balance','💳'],
+['Game Currency Top-up','balance','balance','💳'],
+['Gift Code Balance','balance','balance','💳'],
+['Netflix','streaming','streaming','📺'],
+['Shahid','streaming','streaming','📺'],
+['OSN+','streaming','streaming','📺'],
+['Disney+','streaming','streaming','📺'],
+['Prime Video','streaming','streaming','📺'],
+['YouTube Premium','streaming','streaming','📺'],
+['Spotify','streaming','streaming','📺'],
+['Anghami','streaming','streaming','📺'],
+['Apple Music','streaming','streaming','📺'],
+['Deezer','streaming','streaming','📺'],
+['Crunchyroll','streaming','streaming','📺'],
+['Twitch','streaming','streaming','📺'],
+['BIGO LIVE','streaming','streaming','📺'],
+['TI LIVE','streaming','streaming','📺'],
+['VEGA','streaming','streaming','📺'],
+['ELIVE','streaming','streaming','📺'],
+['YAAH','streaming','streaming','📺'],
+['StarzPlay','streaming','streaming','📺'],
+['TOD','streaming','streaming','📺'],
+['Jawwy TV','streaming','streaming','📺'],
+['Microsoft 365','subs','subs','⭐'],
+['Google One','subs','subs','⭐'],
+['iCloud+','subs','subs','⭐'],
+['PlayStation Plus','subs','subs','⭐'],
+['Xbox Game Pass','subs','subs','⭐'],
+['Nintendo Switch Online','subs','subs','⭐'],
+['Discord Nitro','subs','subs','⭐'],
+['Telegram Premium','subs','subs','⭐'],
+['Spotify Premium','subs','subs','⭐'],
+['YouTube Premium','subs','subs','⭐'],
+['Netflix Plans','subs','subs','⭐'],
+['Shahid VIP','subs','subs','⭐'],
+['OSN+ Plans','subs','subs','⭐'],
+['Canva Pro','subs','subs','⭐'],
+['CapCut Pro','subs','subs','⭐'],
+['Adobe Creative Cloud','subs','subs','⭐'],
+['Notion Plus','subs','subs','⭐'],
+['Dropbox Plus','subs','subs','⭐'],
+['Trello Premium','subs','subs','⭐'],
+['Grammarly Premium','subs','subs','⭐'],
+['Microsoft Windows','software','software','🧩'],
+['Microsoft Office','software','software','🧩'],
+['Microsoft 365 Apps','software','software','🧩'],
+['Antivirus Software','software','software','🧩'],
+['ESET','software','software','🧩'],
+['Kaspersky','software','software','🧩'],
+['Bitdefender','software','software','🧩'],
+['Malwarebytes','software','software','🧩'],
+['WinRAR','software','software','🧩'],
+['Internet Download Manager','software','software','🧩'],
+['AnyDesk','software','software','🧩'],
+['TeamViewer','software','software','🧩'],
+['NordVPN','software','software','🧩'],
+['ExpressVPN','software','software','🧩'],
+['Surfshark','software','software','🧩'],
+['Proton VPN','software','software','🧩'],
+['Cloud Storage','software','software','🧩'],
+['Dropbox','software','software','🧩'],
+['Google Drive','software','software','🧩'],
+['OneDrive','software','software','🧩'],
+['iCloud','software','software','🧩'],
+['Canva','creative','creative','🎨'],
+['Canva Pro','creative','creative','🎨'],
+['CapCut','creative','creative','🎨'],
+['CapCut Pro','creative','creative','🎨'],
+['Adobe Photoshop','creative','creative','🎨'],
+['Adobe Illustrator','creative','creative','🎨'],
+['Adobe Premiere Pro','creative','creative','🎨'],
+['Adobe After Effects','creative','creative','🎨'],
+['Adobe Lightroom','creative','creative','🎨'],
+['Adobe Express','creative','creative','🎨'],
+['Picsart','creative','creative','🎨'],
+['Filmora','creative','creative','🎨'],
+['InShot','creative','creative','🎨'],
+['VN Video Editor','creative','creative','🎨'],
+['KineMaster','creative','creative','🎨'],
+['PowerDirector','creative','creative','🎨'],
+['Figma','creative','creative','🎨'],
+['Envato Elements','creative','creative','🎨'],
+['Freepik','creative','creative','🎨'],
+['Flaticon','creative','creative','🎨'],
+['Motion Array','creative','creative','🎨'],
+['Autodesk','creative','creative','🎨'],
+['ChatGPT','ai','ai','🤖'],
+['ChatGPT Plus','ai','ai','🤖'],
+['Google Gemini','ai','ai','🤖'],
+['Claude','ai','ai','🤖'],
+['Perplexity','ai','ai','🤖'],
+['Midjourney','ai','ai','🤖'],
+['Leonardo AI','ai','ai','🤖'],
+['Runway','ai','ai','🤖'],
+['Pika','ai','ai','🤖'],
+['ElevenLabs','ai','ai','🤖'],
+['Suno AI','ai','ai','🤖'],
+['Udio','ai','ai','🤖'],
+['Gamma','ai','ai','🤖'],
+['Notion AI','ai','ai','🤖'],
+['Canva AI','ai','ai','🤖'],
+['Microsoft Copilot','ai','ai','🤖'],
+['Adobe Firefly','ai','ai','🤖'],
+['HeyGen','ai','ai','🤖'],
+['Remove.bg','ai','ai','🤖'],
+['DeepL','ai','ai','🤖'],
+['Duolingo','education','education','📚'],
+['Duolingo Super','education','education','📚'],
+['Busuu','education','education','📚'],
+['Coursera','education','education','📚'],
+['Udemy','education','education','📚'],
+['Skillshare','education','education','📚'],
+['Khan Academy','education','education','📚'],
+['Quizlet','education','education','📚'],
+['Chegg Study','education','education','📚'],
+['Photomath','education','education','📚'],
+['Wolfram Alpha','education','education','📚'],
+['Grammarly','education','education','📚'],
+['DeepL','education','education','📚'],
+['LinkedIn Learning','education','education','📚'],
+['Brilliant','education','education','📚']
+]
+
+// أسعار الخدمات التي زودنا بها المستخدم. السعر المتغير يحسب تناسبياً من أقل كمية.
+const servicePricing={
+'Gomeet Today':{min:360,max:15000,base:2.992},
+'LIV CAM':{min:360,max:15000,base:2.992},
+'Star Lite':{min:1000000,max:110000000,base:0.886},
+'BIGO LIVE':{min:50,max:10000,base:0.901},
+'Taj-Star':{min:77000,max:20000000000,base:0.960},
+'Hilla Chat':{min:7500,max:420000,base:1.703},
+'Wahda':{min:15000,max:50000000,base:1.520},
+'Carni Live':{min:1500,max:500000,base:1.195},
+'Hamster Live':{min:1000,max:2000000,base:14.803},
+'Pep Live':{min:1000,max:100000,base:0.789},
+'Pawa Live':{min:10000,max:50000000,base:0.175},
+'XENA LIVE':{min:10000,max:40000000,base:1.087},
+'POTA LIVE':{min:50000,max:50000000,base:1.295},
+'AHLAN CHAT':{min:3000,max:1000000,base:1.169},
+'Falla Chat':{min:1200000,max:60000000,base:1.451},
+'TAKA LIVE':{min:10000,max:1000000,base:1.050},
+'SOUL CHILL':{min:1000,max:500000,base:1.783},
+'SOUL STAR':{min:10000,max:10000000,base:1.118},
+'YOHO WAKA':{min:10000,max:5000000,base:1.041},
+'YOYO CHAT':{min:1000,max:1000000,base:0.788},
+'YOOY CHAT':{min:50000,max:10000000,base:0.923},
+'HONEY JAR':{min:100,max:150000,base:0.796},
+'TADA CHAT':{min:1000,max:500000,base:1.259},
+'4FUN CHAT':{min:20000,max:500000000,base:1.321},
+'SOMATCH':{min:10000,max:40000000,base:1.297},
+'PARTY STAR':{min:1000,max:900000,base:1.082},
+'TAMI CHAT':{min:70000,max:100000000,base:1.055},
+'OHLA':{min:5000,max:500000000,base:1.172},
+'SUPER LIVE':{min:150,max:50000,base:1.040},
+'LAYLA':{min:5000,max:3000000,base:1.170},
+'UP LIVE':{min:100,max:500000,base:1.456},
+'DITTO LIVE':{min:5000,max:500000,base:1.383},
+'TALK TALK':{min:25000,max:500000,base:1.114},
+'YAAHLAN CHAT':{min:1000,max:1000000,base:1.824},
+'POPPO LIVE':{min:16000,max:3000000,base:1.690},
+'TANGO LIVE':{min:200,max:5000,base:1.131},
+'LAMA CHAT':{min:5500,max:1000000,base:0.981},
+'OLAMET':{min:10000,max:5000000,base:1.460},
+'WAHO CHAT':{min:100000,max:9000000,base:2.086},
+'HAPI عربي':{min:1000000,max:50000000,base:1.063}
+};
+
+let cart=[];const grid=document.getElementById('productGrid');let active='all';
+const categoryInfo={games:['🎮','الألعاب وشحنها','شحن الألعاب والعملات والعناصر الرقمية للألعاب'],chat:['💬','التطبيقات والدردشة','تطبيقات التواصل والدردشة والبث الاجتماعي'],cards:['🎁','البطاقات الرقمية','بطاقات المتاجر والمنصات الرقمية'],social:['📱','خدمات السوشيال ميديا','خدمات إدارة وتعزيز الحسابات وفق سياسات المنصات'],accounts:['👤','الحسابات والخدمات','خدمات الحسابات والمساعدة والإعداد'],balance:['💳','الأرصدة والعملات','تعبئة أرصدة وخدمات رقمية حسب البلد'],streaming:['📺','البث والترفيه','خدمات المشاهدة والبث والترفيه'],subs:['⭐','الاشتراكات','اشتراكات التطبيقات والخدمات الرقمية'],software:['🧩','البرامج والأدوات','برامج الإنتاجية والحماية والأدوات'],creative:['🎨','التصميم والمونتاج','أدوات التصميم وتحرير الصور والفيديو'],ai:['🤖','الذكاء الاصطناعي','أدوات الذكاء الاصطناعي والإبداع'],education:['📚','التعليم والتعلّم','منصات التعلم واللغات والدراسة']};
+function render(){let q=document.getElementById('search').value.toLowerCase();grid.innerHTML='';products.filter(p=>(active==='all'||p[2]===active)&&p[0].toLowerCase().includes(q)).forEach(p=>{let d=document.createElement('article');d.className='product';d.innerHTML=`<div class="thumb">${p[3]}</div><div class="pbody"><h3>${p[0]}</h3><p>${categoryInfo[p[2]]?.[1]||'خدمة رقمية'} · تفاصيل الباقات عند الطلب</p><div class="pfoot"><span class="price">السعر: غير محدد</span><button class="detailsbtn">التفاصيل</button></div></div>`;d.onclick=()=>openProduct(p);grid.appendChild(d)});if(!grid.children.length)grid.innerHTML='<p>لا توجد نتائج مطابقة.</p>'}
+function show(c){document.getElementById('modalContent').innerHTML=c;document.getElementById('modal').style.display='flex'}function close(){document.getElementById('modal').style.display='none'}
+function openCategory(key){active=key;const info=categoryInfo[key];const view=document.getElementById('pageview');view.innerHTML=`<button class="backbtn" onclick="backHome()">← العودة إلى الأقسام</button><div class="detailtop"><div class="detailicon">${info[0]}</div><div><h2>${info[1]}</h2><p>${info[2]}</p></div></div><div class="detailnote">اختر المنتج لعرض التفاصيل وتحديد الخدمة المطلوبة. الأسعار غير محددة حالياً، وسيتم تأكيد السعر والتوفر قبل اعتماد الطلب.</div><h3>منتجات القسم</h3>`;view.classList.add('show');document.querySelector('.products-head h2').textContent=info[1];document.getElementById('products').scrollIntoView({behavior:'smooth'});render();history.pushState({view:'category',key},'',`#${key}`)}
+function backHome(){document.getElementById('pageview').classList.remove('show');document.querySelector('.products-head h2').textContent='المنتجات والخدمات';active='all';render();history.pushState({},'','#home');document.getElementById('categories').scrollIntoView({behavior:'smooth'})}
+function openProduct(p){
+ const view=document.getElementById('pageview');
+ const pricing=servicePricing[p[0]];
+ const isGomeet=p[0]==='Gomeet Today';
+ const gomeetPackages=[{qty:360,price:2.992},{qty:650,price:3.851},{qty:1250,price:7.412},{qty:1800,price:10.155},{qty:3500,price:18.384},{qty:7000,price:36.210},{qty:15000,price:78.454}];
+ let pricingHtml='';
+ if(isGomeet){
+  pricingHtml=`<p><b>الباقات والأسعار:</b></p><label for="gomeetPackage">اختر الباقة</label><select id="gomeetPackage" class="field">${gomeetPackages.map((x,i)=>`<option value="${i}">${x.qty.toLocaleString('en-US')} — ${x.price.toFixed(3)} USD</option>`).join('')}</select><label for="gomeetUserId">معرّف المستخدم (User ID) — مطلوب</label><input id="gomeetUserId" class="field" type="text" placeholder="أدخل معرّف المستخدم"><p id="calculatedPrice"><b>السعر:</b> 2.992 USD</p><small>اختر إحدى الباقات المحددة وأدخل معرّف المستخدم قبل الإضافة إلى السلة.</small>`;
+ }else if(pricing){
+  pricingHtml=`<p><b>السعر الأساسي:</b> ${pricing.base.toFixed(3)} USD لكل ${pricing.min.toLocaleString('en-US')} وحدة</p><p><b>الكمية المسموحة:</b> ${pricing.min.toLocaleString('en-US')} إلى ${pricing.max.toLocaleString('en-US')}</p><label for="serviceQty">الكمية المطلوبة</label><input id="serviceQty" class="field" type="number" min="${pricing.min}" max="${pricing.max}" step="1" value="${pricing.min}"><p id="calculatedPrice"><b>السعر التقديري:</b> ${pricing.base.toFixed(3)} USD</p><small>الحساب بالتناسب حسب سعر أقل كمية المرسل من المورد، ويُراجع السعر والتوفر قبل تأكيد الطلب.</small>`;
+ }else{pricingHtml=`<p><b>السعر:</b> غير محدد حالياً</p><div class="detailnote">السعر والتوفر يتم تأكيدهما قبل اعتماد الطلب.</div>`}
+ view.innerHTML=`<button class="backbtn" onclick="openCategory('${p[2]}')">← العودة إلى ${categoryInfo[p[2]][1]}</button><div class="detailtop"><div class="detailicon">${p[3]}</div><div><h2>${p[0]}</h2><p>${categoryInfo[p[2]][1]}</p></div></div><div class="detailnote"><b>تفاصيل المنتج</b><br>${isGomeet?'اختر الباقة وأدخل معرّف المستخدم.':'أدخل الكمية المطلوبة ضمن المجال المحدد.'}</div>${pricingHtml}<button class="primary" id="addServiceBtn">أضف إلى السلة</button>`;
+ view.classList.add('show');view.scrollIntoView({behavior:'smooth'});
+ if(isGomeet){
+  const sel=document.getElementById('gomeetPackage'),out=document.getElementById('calculatedPrice');
+  const update=()=>{const x=gomeetPackages[Number(sel.value)];out.innerHTML=`<b>السعر:</b> ${x.price.toFixed(3)} USD`};
+  sel.addEventListener('change',update);
+  document.getElementById('addServiceBtn').onclick=()=>{const userId=document.getElementById('gomeetUserId').value.trim();if(!userId){alert('يرجى إدخال معرّف المستخدم');return}const x=gomeetPackages[Number(sel.value)];add(p,x.qty,x.price,userId);alert('تمت إضافة الباقة إلى السلة')};
+ }else if(pricing){
+  const qty=document.getElementById('serviceQty'),output=document.getElementById('calculatedPrice');
+  const update=()=>{let n=Number(qty.value);if(!Number.isFinite(n)||n<pricing.min||n>pricing.max){output.innerHTML='<b>يرجى إدخال كمية ضمن المجال المحدد.</b>';return}let amount=pricing.base*n/pricing.min;output.innerHTML=`<b>السعر التقديري:</b> ${amount.toFixed(3)} USD`};
+  qty.addEventListener('input',update);
+  document.getElementById('addServiceBtn').onclick=()=>{let n=Number(qty.value);if(!Number.isFinite(n)||n<pricing.min||n>pricing.max){alert('يرجى إدخال كمية ضمن المجال المحدد');return}add(p,n,pricing.base*n/pricing.min);alert('تمت إضافة المنتج إلى السلة')};
+ }else{document.getElementById('addServiceBtn').onclick=()=>{add(p);alert('تمت إضافة المنتج إلى السلة')}}
+ history.pushState({view:'product',name:p[0]},'',`#product-${encodeURIComponent(p[0])}`)
+}
+function add(p,qty=null,amount=null,userId=null){cart.push({product:p,qty,amount,userId});document.getElementById('count').textContent=cart.length}
+function openCart(){let rows=cart.map((item,i)=>`<div class="cartrow"><span>${item.product[0]}${item.qty?` — ${item.qty.toLocaleString('en-US')} — ${item.amount.toFixed(3)} USD`:''}${item.userId?` — User ID: ${item.userId}`:''}</span><button onclick="cart.splice(${i},1);document.getElementById('count').textContent=cart.length;openCart()">حذف</button></div>`).join('');show(`<h2>سلة المشتريات</h2>${rows||'<p>السلة فارغة حالياً.</p>'}<p class="notice">الأسعار المعروضة تقديرية بالدولار، ويُراجع السعر والتوفر قبل تأكيد الطلب.</p><button class="primary" onclick="openOrder()">متابعة الطلب</button> <button onclick="close()">إغلاق</button>`)}
+function openOrder(){show(`<h2>إرسال طلب إلى AL-KING</h2><label>الاسم</label><input class="field" id="cust" placeholder="اسم العميل" autocomplete="name"><label>وسيلة التواصل (اختياري)</label><input class="field" id="contactInfo" placeholder="رقم الهاتف أو البريد" autocomplete="tel"><label>تفاصيل إضافية</label><textarea class="field" id="details" rows="3" placeholder="الباقة أو الكمية أو ملاحظاتك"></textarea><p class="notice">سيتم إرسال تفاصيل طلبك إلى المتجر عبر واتساب. السعر والتوفر يتم تأكيدهما مع إدارة المتجر قبل أي اتفاق. لا تكتب كلمات مرور أو رموز تحقق أو بيانات مالية هنا.</p><button class="primary" onclick="sendWhatsAppOrder()">إرسال الطلب عبر واتساب</button> <button onclick="close()">إلغاء</button>`)}
+function sendWhatsAppOrder(){const name=document.getElementById('cust').value.trim();const contact=document.getElementById('contactInfo').value.trim();const details=document.getElementById('details').value.trim();if(!name){alert('يرجى كتابة الاسم أولاً');return}if(!cart.length&&!details){alert('أضف منتجاً إلى السلة أو اكتب تفاصيل الطلب');return}const lines=cart.map((item,i)=>`${i+1}- ${item.product[0]}${item.qty?` | الكمية: ${item.qty} | السعر: ${item.amount.toFixed(3)} USD`:''}${item.userId?` | User ID: ${item.userId}`:''}`).join('\n');const msg=`طلب استفسار من متجر AL-KING\nالاسم: ${name}\nالتواصل: ${contact||'لم يحدد'}\nالمنتجات:\n${lines||'لا توجد منتجات محددة'}\nتفاصيل إضافية: ${details||'لا يوجد'}\nيرجى مراجعة السعر والتوفر قبل تأكيد الطلب.`;window.open('https://wa.me/963996439358?text='+encodeURIComponent(msg),'_blank','noopener')}
+document.getElementById('search').addEventListener('input',render);document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>openCategory(b.dataset.cat));document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{active=b.dataset.filter;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));render();document.getElementById('products').scrollIntoView({behavior:'smooth'})});document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});window.addEventListener('popstate',()=>{document.getElementById('pageview').classList.remove('show');active='all';render()});render();
+</script></body></html>
